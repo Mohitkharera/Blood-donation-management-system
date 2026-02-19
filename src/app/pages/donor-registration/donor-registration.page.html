@@ -1,0 +1,111 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Register New Donor</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="donor-registration-content">
+  <section class="hero-section">
+    <div class="hero-content">
+      <ion-icon name="person-add" class="hero-icon"></ion-icon>
+      <h1>Become a Lifesaver</h1>
+      <p>Provide your details to join our blood donation network and help patients in need.</p>
+    </div>
+  </section>
+
+  <section class="form-wrapper">
+    <ion-card class="form-card">
+      <ion-card-header>
+        <div class="card-header-content">
+          <div class="header-text">
+            <ion-card-title>Donor Information</ion-card-title>
+            <ion-card-subtitle>Fill in accurate details for quick communication.</ion-card-subtitle>
+          </div>
+          <ion-chip color="primary" outline class="status-chip">
+            <ion-icon name="information-circle" color="primary"></ion-icon>
+            <ion-label>Verified & Confidential</ion-label>
+          </ion-chip>
+        </div>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form (ngSubmit)="submitForm()">
+          <div class="form-grid">
+            <ion-item lines="none">
+              <ion-label position="floating">Full Name *</ion-label>
+              <ion-input [(ngModel)]="donor.fullName" name="fullName" required></ion-input>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="floating">Age</ion-label>
+              <ion-input type="number" [(ngModel)]="donor.age" name="age" min="18" max="65"></ion-input>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="floating">Gender</ion-label>
+              <ion-select [(ngModel)]="donor.gender" name="gender">
+                <ion-select-option value="Male">Male</ion-select-option>
+                <ion-select-option value="Female">Female</ion-select-option>
+                <ion-select-option value="Other">Other</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="floating">Blood Group *</ion-label>
+              <ion-select [(ngModel)]="donor.bloodType" name="bloodType" required>
+                <ion-select-option *ngFor="let type of bloodTypes" [value]="type">{{ type }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="floating">Contact Number *</ion-label>
+              <ion-input type="tel" [(ngModel)]="donor.phone" name="phone" required></ion-input>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="floating">Email ID</ion-label>
+              <ion-input type="email" [(ngModel)]="donor.email" name="email"></ion-input>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="floating">City</ion-label>
+              <ion-input [(ngModel)]="donor.city" name="city"></ion-input>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="floating">State</ion-label>
+              <ion-select [(ngModel)]="donor.state" name="state">
+                <ion-select-option *ngFor="let state of states" [value]="state">{{ state }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="floating">Last Donation Date</ion-label>
+              <ion-input type="date" [(ngModel)]="donor.lastDonationDate" name="lastDonationDate"></ion-input>
+            </ion-item>
+
+            <ion-item lines="none" class="notes">
+              <ion-label position="floating">Additional Notes</ion-label>
+              <ion-textarea autoGrow="true" [(ngModel)]="donor.notes" name="notes"></ion-textarea>
+            </ion-item>
+          </div>
+
+          <ion-item lines="none" class="toggle-item">
+            <ion-label>Available for Emergency Donation</ion-label>
+            <ion-toggle [(ngModel)]="donor.emergencyDonor" name="emergencyDonor"></ion-toggle>
+          </ion-item>
+
+          <div class="action-buttons">
+            <ion-button type="submit" expand="block">
+              <ion-icon slot="start" name="save"></ion-icon>
+              Submit Registration
+            </ion-button>
+            <ion-button expand="block" fill="outline" color="medium" (click)="resetForm()" type="button">
+              Clear Form
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </section>
+</ion-content>

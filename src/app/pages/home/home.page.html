@@ -1,0 +1,137 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Blood Donation Dashboard</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshData()">
+        <ion-icon name="refresh" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+  
+  <div class="welcome-section">
+    <div class="welcome-content">
+      <ion-icon name="heart" class="welcome-icon"></ion-icon>
+      <h1>Welcome to Blood Donation</h1>
+      <p>Manage and track blood donation activities</p>
+    </div>
+  </div>
+
+ 
+  <div class="stats-section">
+    <div class="stat-card">
+      <ion-icon name="people" class="stat-icon"></ion-icon>
+      <div class="stat-info">
+        <h3>{{ totalDonors }}</h3>
+        <p>Total Donors</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <ion-icon name="water" class="stat-icon"></ion-icon>
+      <div class="stat-info">
+        <h3>{{ totalDonations }}</h3>
+        <p>Total Donations</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <ion-icon name="heart" class="stat-icon"></ion-icon>
+      <div class="stat-info">
+        <h3>{{ livesSaved }}</h3>
+        <p>Lives Saved</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <ion-icon name="calendar" class="stat-icon"></ion-icon>
+      <div class="stat-info">
+        <h3>{{ thisMonth }}</h3>
+        <p>This Month</p>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="actions-section">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+      <ion-card class="action-card" (click)="viewHospitals()">
+        <ion-card-content>
+          <ion-icon name="business" class="action-icon"></ion-icon>
+          <h3>Partner Hospitals</h3>
+          <p>Find hospitals in our donation network</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="action-card" (click)="viewDonors()">
+        <ion-card-content>
+          <ion-icon name="people" class="action-icon"></ion-icon>
+          <h3>View Donors</h3>
+          <p>Browse and search blood donors</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="action-card" (click)="addDonor()">
+        <ion-card-content>
+          <ion-icon name="person-add" class="action-icon"></ion-icon>
+          <h3>Add Donor</h3>
+          <p>Register a new blood donor</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="action-card" (click)="scheduleDonation()">
+        <ion-card-content>
+          <ion-icon name="calendar" class="action-icon"></ion-icon>
+          <h3>Schedule Donation</h3>
+          <p>Book a blood donation appointment</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="action-card" (click)="viewReports()">
+        <ion-card-content>
+          <ion-icon name="analytics" class="action-icon"></ion-icon>
+          <h3>Reports</h3>
+          <p>View donation statistics</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+ 
+  <div class="activity-section">
+    <h2>Recent Activity</h2>
+    <div class="activity-list">
+      <div class="activity-item" *ngFor="let activity of recentActivities">
+        <div class="activity-icon">
+          <ion-icon [name]="activity.icon" class="activity-icon-svg"></ion-icon>
+        </div>
+        <div class="activity-content">
+          <h4>{{ activity.title }}</h4>
+          <p>{{ activity.description }}</p>
+          <span class="activity-time">{{ activity.time }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blood-types-section">
+    <h2>Blood Type Distribution</h2>
+    <div class="blood-types-grid">
+      <div class="blood-type-item" *ngFor="let bloodType of bloodTypes">
+        <div class="blood-type-header" [ngClass]="'bg-' + bloodType.type.toLowerCase().replace('+', 'positive').replace('-', 'negative')">
+          <h3>{{ bloodType.type }}</h3>
+        </div>
+        <div class="blood-type-content">
+          <p>{{ bloodType.count }} Bottles</p>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="bloodType.percentage"></div>
+          </div>
+          <span class="percentage">{{ bloodType.percentage }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

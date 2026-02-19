@@ -1,0 +1,120 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Blood Donors</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshDonors()">
+        <ion-icon name="refresh" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button (click)="addNewDonor()">
+        <ion-icon name="add" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="donors-content">
+  
+  <div class="search-section">
+    <ion-searchbar 
+      [(ngModel)]="searchTerm" 
+      placeholder="Search donors by name or blood group"
+      (ionInput)="filterDonors()"
+      class="search-bar">
+    </ion-searchbar>
+    
+    <div class="filter-chips">
+      <ion-chip 
+        *ngFor="let group of bloodGroups" 
+        [color]="selectedBloodGroup === group ? 'primary' : 'medium'"
+        (click)="filterByBloodGroup(group)">
+        {{ group }}
+      </ion-chip>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-section">
+    <div class="stat-card">
+      <ion-icon name="people" class="stat-icon"></ion-icon>
+      <div class="stat-info">
+        <h3>{{ totalDonors }}</h3>
+        <p>Total Donors</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <ion-icon name="heart" class="stat-icon"></ion-icon>
+      <div class="stat-info">
+        <h3>{{ availableDonors }}</h3>
+        <p>Available</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <ion-icon name="calendar" class="stat-icon"></ion-icon>
+      <div class="stat-info">
+        <h3>{{ recentDonations }}</h3>
+        <p>This Month</p>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="donors-list">
+    <ion-card *ngFor="let donor of filteredDonors" class="donor-card" (click)="viewDonorDetails(donor)">
+      <ion-card-header>
+        <ion-card-title class="donor-name">
+          <ion-icon name="person-circle" class="donor-avatar"></ion-icon>
+          {{ donor.name }}
+        </ion-card-title>
+        <ion-card-subtitle class="donor-location">
+          <ion-icon name="location" class="location-icon"></ion-icon>
+          {{ donor.location }}
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="donor-info-grid">
+          <div class="info-item">
+            <ion-icon name="water" class="info-icon blood-icon"></ion-icon>
+            <span class="blood-group">{{ donor.bloodGroup }}</span>
+          </div>
+          <div class="info-item">
+            <ion-icon name="call" class="info-icon"></ion-icon>
+            <span>{{ donor.phone }}</span>
+          </div>
+          <div class="info-item">
+            <ion-icon name="mail" class="info-icon"></ion-icon>
+            <span>{{ donor.email }}</span>
+          </div>
+          <div class="info-item">
+            <ion-icon name="calendar" class="info-icon"></ion-icon>
+            <span>Last: {{ donor.lastDonation }}</span>
+          </div>
+        </div>
+
+        <div class="donor-status">
+          <ion-badge 
+            [color]="donor.status === 'Available' ? 'success' : 'warning'"
+            class="status-badge">
+            {{ donor.status }}
+          </ion-badge>
+          <ion-button 
+            fill="clear" 
+            size="small" 
+            (click)="contactDonor(donor, $event)">
+            Contact
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+ 
+  <div *ngIf="filteredDonors.length === 0" class="empty-state">
+    <ion-icon name="search" class="empty-icon"></ion-icon>
+    <h3>No donors found</h3>
+    <p>Try adjusting your search or filters</p>
+  </div>
+</ion-content>

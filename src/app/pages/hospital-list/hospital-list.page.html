@@ -1,0 +1,109 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Hospital Network</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="hospital-list-content">
+  <section class="hero-section">
+    <div class="hero-content">
+      <ion-icon name="business" class="hero-icon"></ion-icon>
+      <h1>Partner Hospitals</h1>
+      <p>Browse verified hospitals that collaborate with our blood donation program.</p>
+    </div>
+  </section>
+
+  <ion-card class="location-card" *ngIf="currentLocation">
+    <ion-card-header>
+      <ion-card-title>Your Current Location</ion-card-title>
+      <ion-card-subtitle>Accuracy: {{ currentLocation.accuracy | number:'1.0-0' }} meters</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="location-coordinates">
+        <span><strong>Latitude:</strong> {{ currentLocation.latitude | number:'1.6-6' }}</span>
+        <span><strong>Longitude:</strong> {{ currentLocation.longitude | number:'1.6-6' }}</span>
+      </div>
+      <ion-button expand="block" fill="outline" size="small"
+                  href="https://www.google.com/maps?q={{ currentLocation.latitude }},{{ currentLocation.longitude }}"
+                  target="_blank">
+        <ion-icon slot="start" name="navigate"></ion-icon>
+        Open in Maps
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="location-card error" *ngIf="locationError">
+    <ion-card-header>
+      <ion-card-title>Location Error</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ locationError }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <section class="hospital-section">
+    <header>
+      <h2>Hospitals Across India</h2>
+      <p>15 trusted medical centres ready to support life-saving transfusions.</p>
+    </header>
+
+    <div class="hospital-grid">
+      <ion-card class="hospital-card" *ngFor="let hospital of hospitals">
+        <ion-card-header>
+          <ion-card-title>{{ hospital.name }}</ion-card-title>
+          <ion-card-subtitle>{{ hospital.address }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="coordinates">
+            <div>
+              <span class="label">Latitude</span>
+              <span class="value">{{ hospital.latitude | number:'1.6-6' }}</span>
+            </div>
+            <div>
+              <span class="label">Longitude</span>
+              <span class="value">{{ hospital.longitude | number:'1.6-6' }}</span>
+            </div>
+          </div>
+          <ion-button fill="solid" size="small" (click)="openMap(hospital)">
+            <ion-icon slot="start" name="location"></ion-icon>
+            View on Map
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </section>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="locateUser()" [disabled]="isFetchingLocation">
+      <ion-icon [name]="isFetchingLocation ? 'sync' : 'locate'"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-modal [isOpen]="isMapOpen" (didDismiss)="closeMap()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{ selectedHospital?.name }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeMap()">
+              <ion-icon name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <div class="map-wrapper" *ngIf="mapUrl">
+          <iframe [src]="mapUrl" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="map-links" *ngIf="selectedHospital">
+          <ion-button expand="block" fill="outline"
+                      href="https://www.google.com/maps/dir/?api=1&destination={{ selectedHospital.latitude }},{{ selectedHospital.longitude }}"
+                      target="_blank">
+            <ion-icon slot="start" name="navigate"></ion-icon>
+            Get Directions
+          </ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

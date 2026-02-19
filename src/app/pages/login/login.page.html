@@ -1,0 +1,81 @@
+<ion-content [fullscreen]="true" class="login-content">
+  <div class="login-container">
+    <div class="login-header">
+      <div class="logo-container">
+        <ion-icon name="heart" class="logo-icon"></ion-icon>
+        <h1>Blood Donation</h1>
+      </div>
+      <p class="welcome-text">Welcome back! Please sign in to continue.</p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="onLogin()">
+      <ion-item class="form-item">
+        <ion-label position="floating">Username</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="email" 
+          name="email"
+          required
+          placeholder="Enter your username">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="form-item">
+        <ion-label position="floating">Password</ion-label>
+        <ion-input 
+          type="password" 
+          [(ngModel)]="password" 
+          name="password"
+          required
+          placeholder="Enter your password">
+        </ion-input>
+      </ion-item>
+
+      <div class="form-options">
+        <ion-checkbox [(ngModel)]="rememberMe" name="rememberMe">
+          Remember me
+        </ion-checkbox>
+        <ion-button fill="clear" class="forgot-password">
+          Forgot Password?
+        </ion-button>
+      </div>
+
+      <ion-button 
+        expand="block" 
+        type="submit" 
+        class="login-button"
+        [disabled]="!email || !password">
+        Sign In
+      </ion-button>
+    </form>
+
+    <div class="divider">
+      <span>or</span>
+    </div>
+
+    <ion-button 
+      expand="block" 
+      fill="outline" 
+      class="guest-button"
+      (click)="continueAsGuest()">
+      Continue as Guest
+    </ion-button>
+
+    <div class="signup-prompt">
+      <p>Don't have an account? 
+        <ion-button fill="clear" class="signup-link" (click)="goToSignup()">
+          Sign up
+        </ion-button>
+      </p>
+    </div>
+
+    
+    <div class="demo-info">
+      <p class="demo-text">
+        <strong>Demo Credentials:</strong><br>
+        Username: <code>admin001</code><br>
+        Password: <code>12316845</code>
+      </p>
+    </div>
+  </div>
+</ion-content>
